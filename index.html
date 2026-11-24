@@ -35,7 +35,7 @@
   .icons { display: flex; align-items: center; gap: 18px; }
   .icons svg { display: block; }
   .cart { width: 36px; height: 36px; border-radius: 50%; background: var(--brown); display: grid; place-items: center; color: var(--paper); }
-  .menu { display: none; }
+  .icons .menu { display: none; }
 
   /* hero */
   .hero { position: relative; overflow: hidden; background: radial-gradient(55% 75% at 72% 50%, var(--glow) 0%, rgba(74, 53, 38, 0) 70%), var(--story); }
@@ -78,7 +78,7 @@
   @media (max-width: 900px) {
     .wrap { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
     .nav, .icons .account { display: none; }
-    .menu { display: block; }
+    .icons .menu { display: block; }
     .header .wrap { justify-content: space-between; }
     .hero { background: radial-gradient(70% 40% at 80% 22%, var(--glow) 0%, rgba(74, 53, 38, 0) 70%), var(--story); }
     .hero-in { min-height: 0; align-items: flex-start; padding-block: 20px 40px; }
