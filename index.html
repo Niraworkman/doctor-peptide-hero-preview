@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Doctor Peptide Hero Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: the live homepage hero, reproduced 1:1 — white header, brown film hero, white trust strip.
+     Single deliberate look (the site's own brand), so no dark/light switch. */
+  :root {
+    --ink: #2A1E15; --brown: #3B2A1C; --story: #33251A; --glow: #4A3526;
+    --gold: #B9A583; --gold-hover: #C8B696; --gold-ink: #7A6544;
+    --cream: #F7F2EA; --line: #E7DED1; --muted: #776757; --paper: #FFFFFF;
+    --font: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --header: 86px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+
+  /* top bar + header */
+  .topbar { background: var(--brown); color: var(--cream); font-size: 12px; font-weight: 500; letter-spacing: .02em; text-align: center; padding-block: 8px; white-space: nowrap; overflow: hidden; }
+  .header { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .header .wrap { display: flex; align-items: center; gap: 32px; height: 56px; }
+  .logo { display: block; height: 22px; width: auto; }
+  .nav { display: flex; gap: 28px; margin: 0 auto; font-size: 14px; font-weight: 500; }
+  .nav span { color: var(--ink); }
+  .nav span:first-child { border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
+  .icons { display: flex; align-items: center; gap: 18px; }
+  .icons svg { display: block; }
+  .cart { width: 36px; height: 36px; border-radius: 50%; background: var(--brown); display: grid; place-items: center; color: var(--paper); }
+  .menu { display: none; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; background: radial-gradient(55% 75% at 72% 50%, var(--glow) 0%, rgba(74, 53, 38, 0) 70%), var(--story); }
+  .hero-in { position: relative; min-height: clamp(560px, 78vh, 760px); display: flex; align-items: center; padding-block: 48px 56px; }
+  .copy { max-width: 600px; }
+  .copy > :not(.stage) { position: relative; z-index: 1; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border-radius: 999px; background: rgba(247, 242, 234, .08); border: 1px solid rgba(247, 242, 234, .2); color: var(--cream); font-size: 14px; font-weight: 500; margin: 0 0 24px; }
+  .badge svg { border-radius: 2px; }
+  h1 { font-size: clamp(36px, 4.4vw, 64px); font-weight: 700; line-height: 1.06; letter-spacing: -0.035em; color: var(--cream); margin: 0 0 20px; text-wrap: balance; }
+  .nowrap { white-space: nowrap; }
+  .lead { font-size: 18px; line-height: 1.7; color: rgba(247, 242, 234, .78); max-width: 52ch; margin: 0 0 32px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 30px; border-radius: 10px; font: 600 16px/1 var(--font); text-decoration: none; border: 2px solid transparent; transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+  .btn-primary { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .btn-primary:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+  .btn-secondary { border-color: rgba(247, 242, 234, .55); color: var(--cream); }
+  .btn-secondary:hover { background: var(--cream); color: var(--ink); }
+  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  /* the film: blended with "lighten" so its black studio vanishes into the brown */
+  .stage { position: absolute; z-index: 0; top: 0; right: 0; bottom: 0; width: 58%; mix-blend-mode: lighten; cursor: pointer;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%), linear-gradient(180deg, #000 66%, transparent 92%); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 34%), linear-gradient(180deg, #000 66%, transparent 92%); mask-composite: intersect; }
+  .stage img, .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 70% 55%; }
+  .stage video { z-index: 1; }
+  .hero.is-still .stage video { display: none; }
+  .replay { position: absolute; z-index: 2; right: max(24px, env(safe-area-inset-right, 0px)); bottom: 20px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(247, 242, 234, .25); background: rgba(27, 20, 14, .4); color: var(--cream); font: 500 13px/1 var(--font); cursor: pointer; opacity: 0; transition: opacity .4s var(--ease); }
+  .hero.is-done .replay { opacity: 1; }
+  .replay:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  /* trust strip */
+  .trust { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .trust ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .trust li { display: flex; align-items: center; gap: 14px; padding: 26px 20px; }
+  .trust li + li { border-left: 1px solid var(--line); }
+  .trust svg { flex: none; color: var(--gold-ink); }
+  .trust strong { display: block; font-size: 15px; font-weight: 600; }
+  .trust span { display: block; font-size: 13.5px; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .wrap { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+    .nav, .icons .account { display: none; }
+    .menu { display: block; }
+    .header .wrap { justify-content: space-between; }
+    .hero { background: radial-gradient(70% 40% at 80% 22%, var(--glow) 0%, rgba(74, 53, 38, 0) 70%), var(--story); }
+    .hero-in { min-height: 0; align-items: flex-start; padding-block: 20px 40px; }
+    .copy { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) 40%; align-items: center; }
+    .badge { grid-column: 1 / -1; justify-self: start; margin-bottom: 14px; }
+    h1 { grid-column: 1; grid-row: 2; font-size: clamp(27px, 7.6vw, 34px); line-height: 1.08; margin: 0; }
+    .stage { grid-column: 2; grid-row: 2; position: relative; inset: auto; width: auto; height: clamp(300px, 90vw, 400px); margin: 0 -12px 0 -14px;
+      -webkit-mask-image: radial-gradient(62% 46% at 55% 42%, #000 52%, transparent 100%); mask-image: radial-gradient(62% 46% at 55% 42%, #000 52%, transparent 100%); }
+    .stage img, .stage video { object-fit: cover; object-position: 83% center; }
+    .lead { grid-column: 1 / -1; font-size: 15.5px; line-height: 1.6; margin: 18px 0 22px; }
+    .buttons { grid-column: 1 / -1; flex-wrap: nowrap; gap: 10px; }
+    .btn { flex: 1 1 0; min-width: 0; padding: 13px 12px; font-size: 14.5px; white-space: nowrap; }
+    .replay { bottom: 12px; }
+    .trust ul { grid-template-columns: 1fr; }
+    .trust li + li { border-left: 0; border-top: 1px solid var(--line); }
+    .trust li { padding: 18px 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn, .replay { transition: none; } }
+</style>
+</head>
+<body>
+<style>body{margin:0}img{max-width:100%}</style>
+
+<div class="topbar">Research use only · Third-party tested by ACS Laboratory · Same-day dispatch from Miami</div>
+<header class="header">
+  <div class="wrap">
+    <img class="logo" src="logo.svg" alt="Doctor Peptide" width="168" height="22">
+    <nav class="nav" aria-label="Main"><span>Home</span><span>Products</span><span>Research Library</span><span>About</span><span>FAQ</span><span>Contact</span></nav>
+    <div class="icons" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <svg class="account" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <span class="cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.6 11.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6"/></svg></span>
+      <svg class="menu" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="wrap hero-in">
+    <div class="copy">
+      <div class="stage" id="stage" aria-hidden="true">
+        <img src="still-1.jpg" alt="" width="1920" height="1080">
+        <video id="film" muted playsinline preload="auto"></video>
+      </div>
+      <p class="badge">
+        <svg width="24" height="16" viewBox="0 0 21 14" aria-hidden="true"><rect width="21" height="14" fill="#B22234" rx="1.5"/><g fill="#fff"><rect y="1.08" width="21" height="1.08"/><rect y="3.23" width="21" height="1.08"/><rect y="5.38" width="21" height="1.08"/><rect y="7.54" width="21" height="1.08"/><rect y="9.69" width="21" height="1.08"/><rect y="11.85" width="21" height="1.08"/></g><path d="M0 0h8.4v7.54H0z" fill="#3C3B6E"/></svg>
+        Made in the USA
+      </p>
+      <h1><span class="nowrap">High-Purity</span> Research Peptides, Made and Tested in the USA</h1>
+      <p class="lead">Doctor Peptide supplies high-purity research peptides to labs across the USA, independently tested by HPLC and mass spectrometry and backed by a certificate of analysis on every batch.</p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="#hero">Browse Products</a>
+        <a class="btn btn-secondary" href="#hero">View Lab Results</a>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="replay" id="replay">Replay ↻</button>
+</section>
+
+<section class="trust" aria-label="Why order from Doctor Peptide">
+  <div class="wrap">
+    <ul>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.8L14 9.5V3"/><path d="M7 15h10"/></svg><div><strong>HPLC &amp; MS tested</strong><span>Third-party, by ACS Laboratory</span></div></li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg><div><strong>COA on every lot</strong><span>Verify any batch online</span></div></li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div><strong>Same-day dispatch</strong><span>Orders before 1 PM EST</span></div></li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><div><strong>Free US shipping</strong><span>On orders over $300</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+(function () {
+  var hero = document.getElementById('hero');
+  var film = document.getElementById('film');
+  var stage = document.getElementById('stage');
+  var replay = document.getElementById('replay');
+  var still = stage.querySelector('img');
+
+  function finalStill() { hero.classList.add('is-still'); still.src = 'still-4.jpg'; }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finalStill(); return; }
+
+  film.src = window.matchMedia('(max-width: 900px)').matches ? 'story-540.mp4' : 'story-720.mp4';
+  film.load();
+
+  var started = false;
+  function play() {
+    var p = film.play();
+    if (p && p.catch) p.catch(function (e) { if (!e || e.name !== 'AbortError') finalStill(); });
+  }
+  film.addEventListener('canplaythrough', function () { if (!started) { started = true; play(); } });
+  setTimeout(function () { if (!started && film.readyState >= 3) { started = true; play(); } }, 4000);
+  film.addEventListener('ended', function () { hero.classList.add('is-done'); });
+  film.addEventListener('error', finalStill);
+
+  function again() { hero.classList.remove('is-done'); film.currentTime = 0; play(); }
+  stage.addEventListener('click', again);
+  replay.addEventListener('click', again);
+})();
+</script>
+
+</body>
+</html>
