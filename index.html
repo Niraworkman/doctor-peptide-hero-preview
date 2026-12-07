@@ -75,7 +75,14 @@
   .trust strong { display: block; font-size: 15px; font-weight: 600; }
   .trust span { display: block; font-size: 13.5px; color: var(--muted); }
 
+  /* Christmas BOGO banner */
+  .promo { background: var(--paper); padding-block: 40px; }
+  .promo a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+  .promo img { display: block; width: 100%; height: auto; }
+  .promo a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
   @media (max-width: 900px) {
+    .promo { padding-block: 24px; }
     .wrap { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
     .nav, .icons .account { display: none; }
     .icons .menu { display: block; }
@@ -146,6 +153,17 @@
       <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div><strong>Same-day dispatch</strong><span>Orders before 1 PM EST</span></div></li>
       <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><div><strong>Free US shipping</strong><span>On orders over $300</span></div></li>
     </ul>
+  </div>
+</section>
+
+<section class="promo" aria-label="Christmas offer">
+  <div class="wrap">
+    <a href="#hero">
+      <picture>
+        <source media="(max-width: 700px)" srcset="xmas-mobile.jpg" width="1062" height="1600">
+        <img src="xmas-desktop.jpg" width="2400" height="1028" loading="lazy" alt="Holiday offer: Buy 1, Get 1 Free. Buy any vial and get a second one free, on every product in the store. Shop the Offer.">
+      </picture>
+    </a>
   </div>
 </section>
 
